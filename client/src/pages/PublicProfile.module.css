@@ -1,0 +1,460 @@
+.pageRoot {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.pageWrapper {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+[data-theme='dark'] .pageWrapper {
+  --bg: #16151a;
+  --bg-2: #1f1e26;
+  --card: #1f1e26;
+  --border: #2e2c38;
+  --text: #f0ede7;
+  --text-2: #9a96a0;
+  --shadow: 0 1px 4px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+/* Sahara theme */
+[data-theme='Sahara'] .pageWrapper,
+.pageWrapper[data-theme='Sahara'] {
+  --bg: #F5F0E8;
+  --bg-2: #FFF8F0;
+  --card: #FFFFFF;
+  --border: #E8E0D5;
+  --text: #1C1410;
+  --text-2: #7A6A5A;
+  --accent: #C4622D;
+  --accent-hover: #E8956D;
+}
+
+/* Midnight theme */
+[data-theme='Midnight'] .pageWrapper,
+.pageWrapper[data-theme='Midnight'] {
+  --bg: #0D0D0D;
+  --bg-2: #1A1A1A;
+  --card: #1A1A1A;
+  --border: #2A2A2A;
+  --text: #F5F0E8;
+  --text-2: #A09890;
+  --accent: #C4622D;
+  --accent-hover: #E8956D;
+}
+
+/* Bloom theme */
+[data-theme='Bloom'] .pageWrapper,
+.pageWrapper[data-theme='Bloom'] {
+  --bg: #FFF0F3;
+  --bg-2: #FFE4EA;
+  --card: #FFFFFF;
+  --border: #F0C0CC;
+  --text: #3D1A20;
+  --text-2: #8A5A65;
+  --accent: #E05C7A;
+  --accent-hover: #F08090;
+  --radius: 24px;
+}
+
+/* Slate theme */
+[data-theme='Slate'] .pageWrapper,
+.pageWrapper[data-theme='Slate'] {
+  --bg: #1E2128;
+  --bg-2: #2A2D35;
+  --card: #2A2D35;
+  --border: #3A3D45;
+  --text: #E8EAF0;
+  --text-2: #9098A8;
+  --accent: #7C9EFF;
+  --accent-hover: #A0B8FF;
+  --radius: 4px;
+}
+
+/* Olive theme */
+[data-theme='Olive'] .pageWrapper,
+.pageWrapper[data-theme='Olive'] {
+  --bg: #F2F5EE;
+  --bg-2: #E8EDE0;
+  --card: #FFFFFF;
+  --border: #C8D4B8;
+  --text: #1F2A18;
+  --text-2: #6A7A5A;
+  --accent: #5A7A3A;
+  --accent-hover: #7A9A5A;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Split layout */
+.container[data-layout='split'] {
+  max-width: 960px;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  grid-template-areas: 'sidebar main';
+  gap: 40px;
+  align-items: start;
+  padding: 48px 32px 64px;
+}
+
+.sidebarArea {
+  grid-area: sidebar;
+  position: sticky;
+  top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mainArea {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+}
+
+/* In split layout, avatarSection stacks left-aligned */
+.container[data-layout='split'] .avatarSection {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.container[data-layout='split'] .bio {
+  text-align: left;
+}
+
+.container[data-layout='split'] .socialRow {
+  justify-content: flex-start;
+}
+
+/* Minimal layout */
+.container[data-layout='minimal'] {
+  padding: 24px 20px 48px;
+  gap: 16px;
+}
+
+.container[data-layout='minimal'] .avatarSection {
+  gap: 8px;
+}
+
+.container[data-layout='minimal'] .avatar,
+.container[data-layout='minimal'] .avatarInitials {
+  width: 64px;
+  height: 64px;
+}
+
+.container[data-layout='minimal'] .avatarInitials {
+  font-size: 1.3rem;
+}
+
+.container[data-layout='minimal'] .username {
+  font-size: 1.1rem;
+}
+
+.container[data-layout='minimal'] .bio {
+  font-size: 0.85rem;
+}
+
+/* Standalone social row (used when socials is an ordered section in split) */
+.socialRowSection {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 700px) {
+  .container[data-layout='split'] {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'sidebar'
+      'main';
+    max-width: 600px;
+    gap: 24px;
+    padding: 32px 20px 48px;
+  }
+
+  .sidebarArea {
+    position: static;
+  }
+
+  .container[data-layout='split'] .avatarSection {
+    align-items: center;
+    text-align: center;
+  }
+
+  .container[data-layout='split'] .bio {
+    text-align: center;
+  }
+
+  .container[data-layout='split'] .socialRow {
+    justify-content: center;
+  }
+}
+
+/* Avatar */
+.avatarSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatarWrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--border);
+}
+
+.avatarInitials {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent) 0%, #a78bfa 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.02em;
+  border: 3px solid var(--border);
+}
+
+.onlineDot {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 16px;
+  height: 16px;
+  background: var(--green);
+  border-radius: 50%;
+  border: 2.5px solid var(--bg);
+}
+
+.username {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.bio {
+  font-size: 0.95rem;
+  color: var(--text-2);
+  text-align: center;
+  line-height: 1.6;
+  max-width: 480px;
+}
+
+.socialRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Links */
+.linksSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Projects */
+.projectsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sectionTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.projectsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+/* Contact form section */
+.contactSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Footer */
+.footer {
+  margin-top: auto;
+  padding: 24px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-2);
+  border-top: 1px solid var(--border);
+}
+
+.footerBrand {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Not found */
+.notFound {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.notFoundEmoji {
+  font-size: 3rem;
+}
+
+.notFoundTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.notFoundSub {
+  font-size: 0.95rem;
+  color: var(--text-2);
+}
+
+.notFoundLink {
+  display: inline-flex;
+  padding: 12px 24px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--transition);
+}
+
+.notFoundLink:hover {
+  background: var(--accent-hover);
+}
+
+.loadingState {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  color: var(--text-2);
+}
+
+.announcement {
+  background: var(--accent);
+  color: #fff;
+  text-align: center;
+  padding: 12px 24px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+}
+
+.spotify {
+  border-radius: var(--radius-sm);
+  border: 0;
+  width: 100%;
+}
+
+.sectionDivider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 4px;
+}
+
+.sectionDividerLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.sectionDividerLine {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.viewCount {
+  font-size: 0.8rem;
+  color: var(--text-2);
+  text-align: center;
+  padding: 8px 0;
+}
+
+.waslaBadge {
+  text-align: center;
+  padding: 12px 24px;
+  font-size: 0.78rem;
+  color: var(--text-2);
+  border-top: 1px solid var(--border);
+}
+
+.waslaBadge strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 32px 16px 48px;
+    gap: 24px;
+  }
+
+  .projectsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .avatar,
+  .avatarInitials {
+    width: 80px;
+    height: 80px;
+  }
+
+  .avatarInitials {
+    font-size: 1.6rem;
+  }
+}

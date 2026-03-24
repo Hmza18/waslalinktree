@@ -1,0 +1,82 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-top: 8px;
+  text-align: center;
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+  align-self: flex-start;
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  color: var(--text-2);
+  align-self: flex-start;
+  text-align: left;
+  margin-top: -8px;
+}
+
+.qrWrap {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: inline-flex;
+}
+
+.qrImage {
+  width: 240px;
+  height: 240px;
+  image-rendering: pixelated;
+}
+
+.qrPlaceholder {
+  width: 240px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+.urlLabel {
+  font-size: 0.8rem;
+  color: var(--text-2);
+  font-family: monospace;
+  background: var(--bg-2);
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.downloadBtn {
+  padding: 12px 28px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: background 0.2s, transform 0.15s;
+}
+
+.downloadBtn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.downloadBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}

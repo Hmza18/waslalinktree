@@ -1,0 +1,55 @@
+.browserFrame {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: 0 20px 40px rgba(14, 17, 27, 0.12);
+}
+
+.browserBar {
+  height: 44px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+}
+
+.browserDots {
+  display: flex;
+  gap: 6px;
+}
+
+.browserDots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-2);
+  opacity: 0.55;
+}
+
+.addressBar {
+  flex: 1;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-2);
+  color: var(--text-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.previewSurface {
+  height: calc(100dvh - 190px);
+  min-height: 560px;
+  overflow: auto;
+}
+
+.previewSurface :global(.pageWrapper) {
+  transition: all 0.2s ease;
+}

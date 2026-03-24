@@ -1,0 +1,81 @@
+:root {
+  --bg: #FAF7F2;
+  --bg-2: #F5F0E8;
+  --card: #FFFFFF;
+  --border: #E8E0D5;
+  --text: #1C1410;
+  --text-2: #7A6A5A;
+  --accent: #C4622D;
+  --accent-hover: #E8956D;
+  --danger: #ef4444;
+  --green: #22c55e;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 4px rgba(28,20,16,0.07);
+  --shadow-lg: 0 8px 32px rgba(28,20,16,0.12);
+  --transition: 0.2s ease;
+  /* Native system fonts — no webfont download */
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: var(--font-body);
+}
+
+[data-theme='dark'] {
+  --bg: #16151a;
+  --bg-2: #1f1e26;
+  --card: #1f1e26;
+  --border: #2e2c38;
+  --text: #f0ede7;
+  --text-2: #9a96a0;
+  --shadow: 0 1px 4px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100dvh;
+  transition: background 0.25s ease, color 0.25s ease;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input, textarea, select {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+}
