@@ -48,7 +48,7 @@ async function seedDemoProfile(db) {
 
   const links = [
     { title: 'Get started free', url: '/signup', icon: '✨', order_index: 0 },
-    { title: 'Unlock Wasla ($9)', url: '/checkout', icon: '✦', order_index: 1 },
+    { title: 'Unlock Wasla ($8.99)', url: '/checkout', icon: '✦', order_index: 1 },
     { title: 'Back to home', url: '/', icon: '⌂', order_index: 2 },
   ];
 

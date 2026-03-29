@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import CustomThemePanel from './CustomThemePanel.jsx';
+import ProfileTemplates from './ProfileTemplates.jsx';
 import styles from './ThemePicker.module.css';
 
 const THEMES = [
@@ -94,6 +95,8 @@ export default function ThemePicker({ user, onFieldChange }) {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.3 }}
     >
+      <ProfileTemplates user={user} onFieldChange={onFieldChange} />
+
       <h2 className={styles.title}>Profile theme</h2>
       <p className={styles.subtitle}>Presets or full custom colors for your public page</p>
 

@@ -77,7 +77,7 @@ export default function CheckoutRedirect() {
           <>
             <h1 className={styles.title}>Taking you to Stripe…</h1>
             <p className={styles.sub}>
-              Secure checkout for your $9 Wasla unlock. You’ll return here when you’re done.
+              Secure checkout for your $8.99 Wasla unlock. You’ll return here when you’re done.
             </p>
           </>
         )}

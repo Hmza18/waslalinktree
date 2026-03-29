@@ -5,7 +5,7 @@ const requireAuth = require('../middleware/auth');
 const router = express.Router();
 router.use(requireAuth);
 
-const UPGRADE_AMOUNT_CENTS = 900; // $9.00
+const UPGRADE_AMOUNT_CENTS = 899; // $8.99
 const DEFAULT_CLIENT_URL = 'http://localhost:5173';
 
 function getStripe() {

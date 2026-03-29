@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AuthProvider } from './context/AuthContext.jsx';
-import { useAppTheme } from './hooks/useAppTheme.js';
+import { ThemeProvider } from './context/ThemeContext.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import Navbar from './components/Navbar.jsx';
 import Landing from './pages/Landing.jsx';
@@ -40,12 +40,8 @@ function PageWrapper({ children }) {
   );
 }
 
-function ThemeInit() {
-  useAppTheme(); // initialises data-theme on <html> from localStorage
-  return null;
-}
-
-const NAVBAR_ROUTES = ['/', '/login', '/signup', '/checkout', '/privacy', '/terms'];
+/* Landing + auth pages have their own chrome; other routes use the global navbar. */
+const NAVBAR_ROUTES = ['/checkout', '/privacy', '/terms'];
 
 function AppContent() {
   const location = useLocation();
@@ -130,11 +126,12 @@ function AppContent() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <ThemeInit />
-      <AuthProvider>
-        <AppContent />
-      </AuthProvider>
-    </BrowserRouter>
+    <ThemeProvider>
+      <BrowserRouter>
+        <AuthProvider>
+          <AppContent />
+        </AuthProvider>
+      </BrowserRouter>
+    </ThemeProvider>
   );
 }

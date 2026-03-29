@@ -36,16 +36,16 @@ export default function UpgradeBanner({ onUpgrade }) {
         <span className={styles.text}>
           {error
             ? `⚠ ${error}`
-            : 'Unlock your Wasla page — one-time $9 (Stripe checkout)'}
+            : 'Unlock your Wasla page — one-time $8.99 (Stripe checkout)'}
         </span>
         <button
           type="button"
           className={styles.upgradeBtn}
           onClick={handleUpgrade}
           disabled={loading}
-          aria-label="Pay $9 on Stripe to unlock Wasla"
+          aria-label="Pay $8.99 on Stripe to unlock Wasla"
         >
-          {loading ? 'Opening Stripe…' : 'Pay $9 — Stripe'}
+          {loading ? 'Opening Stripe…' : 'Pay $8.99 — Stripe'}
         </button>
         <button
           type="button"

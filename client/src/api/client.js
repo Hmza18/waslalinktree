@@ -1,11 +1,9 @@
-/** In Vite dev, call Express directly so /api never hits the SPA (avoids HTML instead of JSON). */
-const DEFAULT_DEV_API = 'http://127.0.0.1:3001';
+/**
+ * Use same-origin `/api` so Vite’s dev proxy forwards to the backend (see vite.config.js).
+ * Set `VITE_API_BASE` only if you need an absolute API URL (e.g. split deploy).
+ */
 const envOverride = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '');
-const base = envOverride
-  ? `${envOverride}/api`
-  : import.meta.env.DEV
-    ? `${DEFAULT_DEV_API}/api`
-    : '/api';
+const base = envOverride ? `${envOverride}/api` : '/api';
 
 const getToken = () => localStorage.getItem('link_bio_token');
 
@@ -29,7 +27,7 @@ function parseJsonBody(text, res) {
 }
 
 const networkErrorMessage =
-  'Cannot reach the API. The UI (e.g. port 5177) and the backend (port 3001) are separate. In the folder that contains both `client` and `server`, run: npm run dev (starts both). If you only started the UI, run in another terminal: npm run dev --prefix server';
+  'Cannot reach the API. Start the backend (port 3001), then try again. From the repo root run: npm run dev (starts client + server). Or in a second terminal: npm run dev --prefix server';
 
 const request = async (method, path, body, options = {}) => {
   const token = getToken();
